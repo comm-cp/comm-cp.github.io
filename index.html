@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSSR6942QL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-FSSR6942QL');
+    </script>
+
+    <title>CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction</title>
+    <link rel="icon" type="image/png" href="img/favicon_2.png">
+
+    <meta name="description" content="CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.8.0/codemirror.min.css">
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/styles/default.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/bulma-myscope.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.6.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.8.0/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/1.5.3/clipboard.min.js"></script>
+    <script src="js/bulma-carousel.min.js"></script>
+    <script src="js/bulma-slider.min.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/app.js"></script>
+
+    <style>
+        .nav-pills {
+            position: relative;
+            display: inline;
+        }
+
+        .imtip {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="main">
+        <div class="row mt-4">
+            <h2 class="col-md-12 text-center">
+                <span style="font-weight: 900;">CommCP</span>: </br> Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction</br>
+            </h2>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <ul class="list-inline">
+                    <li><a href="//xiaopanz.github.io">Xiaopan Zhang</a>*</li>
+                    <li>Zejin Wang*</li>
+                    <li>Zhixu Li</li>
+                    <li>Jianpeng Yao</li>
+                    <li><a href="https://jiachenli94.github.io/">Jiachen Li</a><sup style="font-size: smaller;">&Dagger;</sup></li>
+                    <br>
+                    <span style="font-size: small;">
+                        *Equal contribution, 
+                        &Dagger;Corresponding author
+                    </span>
+                    <br>
+                    <span>
+                        <strong style="font-size: 20px;">IEEE International Conference on Robotics and Automation (ICRA 2026)</strong>
+                    </span>
+                    <br><br>
+                    <a href="https://robotics.ucr.edu//">
+                        <img src="img/UCR_logo.svg" height="50px" style="margin-right: 40px;"> 
+                    </a>
+                    <a href="https://tasl.ucr.edu//">
+                        <img src="img/tasl_logo.svg" height="50px" style="margin-right: 60px;"> 
+                    </a>
+                    <a href="https://2026.ieee-icra.org">
+                        <img src="img/ICRA-VIE26.webp" height="50px"> 
+                    </a>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row justify-content-md-center">
+            <div class="col-md-2 text-center">
+                <a href="https://arxiv.org/">
+                    <img src="img/paper_img.png" height="45px">
+                    <h4><strong>Paper</strong></h4>
+                </a>
+            </div>
+            <div class="col-md-2 text-center">
+                <a href="https://www.youtube.com/">
+                    <img src="img/youtube_icon.png" height="45px">
+                    <h4><strong>Video</strong></h4>
+                </a>
+            </div>
+            <div class="col-md-2 text-center">
+                <a href="https://github.com/tasl-lab/CommCP">
+                    <img src="img/github.png" height="45px">
+                    <h4><strong>Code</strong></h4>
+                </a>
+            </div>
+            <div class="col-md-2 text-center">
+                <a href="https://github.com/tasl-lab/CommCP/tree/main/data_explore">
+                    <img src="img/dataset.png" height="45px">
+                    <h4><strong>Dataset</strong></h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-md-center">
+            <div class="col-md-12 col-lg-10">
+                <br>
+                <h5 class="text-justify text-center">
+                    An LLM-based decentralized <span style="font-weight: 900;">Comm</span>unication framework designed for MM-EQA, which employs <span style="font-weight: 900;">C</span>onformal <span style="font-weight: 900;">P</span>rediction to calibrate the generated messages, thereby minimizing receiver distractions and enhancing communication reliability.
+                </h5>
+                <br>
+            </div>
+        </div>
+        <br>
+
+        <div class="row justify-content-md-center">
+            <div class="col-md-12 col-lg-10">
+                <h4 class="text-justify text-left">
+                    Visualizations of two-robot collaboration for MM-EQA tasks across diverse scenarios in Habitat:
+                </h4>
+            </div>
+            <br>
+            <div class="col-md-12 col-lg-10">
+                <section class="hero is-light is-small">
+                    <div class="hero-body">
+                        <div class="container">
+                            <div class="row justify-content-between">
+
+                                <div class="col-md-6 d-flex flex-column align-items-center">
+                                    <video autoplay controls muted loop playsinline style="width: 100%; max-width: 500px;">
+                                        <source src="videos/sim_1.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="row mt-3" style="max-width: 500px; width: 100%;">
+                                        <div class="col-6">
+                                            <p class="mb-1 fw-semibold">Robot1: Where is the red bear cushion?</p>
+                                            <ul class="list-unstyled mb-0">
+                                                <li>A. On the armchair</li>
+                                                <li>B. On the sofa</li>
+                                                <li class="text-danger">C. On the bed</li>
+                                                <li>D. On the dining chairs</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-6">
+                                            <p class="mb-1 fw-semibold">Robot2: Is there water in the bathtub?</p>
+                                            <ul class="list-unstyled mb-0">
+                                                <li>A. Yes</li>
+                                                <li class="text-danger">B. No</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 d-flex flex-column align-items-center">
+                                    <video autoplay controls muted loop playsinline style="width: 100%; max-width: 500px;">
+                                        <source src="videos/sim_2.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="row mt-3" style="max-width: 500px; width: 100%;">
+                                        <div class="col-6">
+                                            <p class="mb-1 fw-semibold">Robot1: Is there hot water in the bathtub?</p>
+                                            <ul class="list-unstyled mb-0">
+                                                <li>A. Yes</li>
+                                                <li class="text-danger">B. No</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-6">
+                                            <p class="mb-1 fw-semibold">Robot2: Are my gloves on the desk in the cloakroom?</p>
+                                            <ul class="list-unstyled mb-0">
+                                                <li class="text-danger">A. Yes</li>
+                                                <li>B. No</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row justify-content-md-center">
+            <div class="col-md-12 col-lg-10">
+                <h4 class="text-justify text-left">
+                    Visualizations of two-robot collaboration for MM-EQA tasks across diverse scenarios in read world:
+                </h4>
+            </div>
+            <br>
+            <div class="col-md-12 col-lg-10">
+                <section class="hero is-light is-small">
+                    <div class="hero-body">
+                        <div class="container">
+                            <div class="row justify-content-between">
+
+                                <div class="col-md-6 d-flex flex-column align-items-center">
+                                    <video autoplay controls muted loop playsinline style="width: 100%; max-width: 500px;">
+                                        <source src="videos/real_1.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+
+                                <div class="col-md-6 d-flex flex-column align-items-center">
+                                    <video autoplay controls muted loop playsinline style="width: 100%; max-width: 500px;">
+                                        <source src="videos/real_2.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="row mt-3" style="max-width: 500px; width: 100%;">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row justify-content-md-center">
+            <div class="col-md-12 col-lg-10">
+                <h3 class="mt-4 mb-2">
+                    Abstract
+                </h3>
+                <p class="text-justify">
+                    To complete assignments provided by humans in natural language, robots must interpret commands, generate and answer relevant questions for scene understanding, and manipulate target objects. Real-world deployments often require multiple heterogeneous robots with different manipulation capabilities to handle different assignments cooperatively.  Beyond the need for specialized manipulation skills, effective information gathering is important in completing these assignments.  To address this component of the problem, we formalize the information-gathering process in a fully cooperative setting as an underexplored multi-agent multi-task Embodied Question Answering (MM-EQA) problem, which is a novel extension of canonical Embodied Question Answering (EQA), where effective communication is crucial for coordinating efforts without redundancy. To address this problem, we propose <strong>CommCP</strong>, a novel LLM-based decentralized communication framework designed for MM-EQA. Our framework employs conformal prediction to calibrate the generated messages, thereby minimizing receiver distractions and enhancing communication reliability. To evaluate our framework, we introduce an MM-EQA benchmark featuring diverse, photo-realistic household scenarios with embodied questions. Experimental results demonstrate that <strong>CommCP</strong> significantly enhances the task success rate and exploration efficiency over baselines. 
+                </p>
+            </div>
+        </div>
+
+<div class="row justify-content-md-center">
+    <div class="col-md-12 col-lg-10">
+        <br>
+        <h3>
+            Key Ideas and Contributions
+        </h3>
+        <p class="text-justify">
+            <br>
+        <p style="text-align:center;">
+            <image src="img/framework.png" width="100%">
+        </p>
+        <strong>1) Multi-Agent Multi-Task EQA Formulation</strong>: We formulate the information-gathering process as a novel multi-agent multi-task Embodied Question Answering (MM-EQA) problem. This involves multiple heterogeneous robots collaborating to interpret commands, gather information, and answer questions in a shared environment without redundancy. <br>
+        <strong>2) CommCP Framework</strong>: We propose CommCP, a decentralized communication framework that uses Large Language Models (LLMs) to generate natural language messages. A key innovation is the use of Conformal Prediction (CP) to calibrate these messages, ensuring robots only share information when confident, thereby reducing distractions and enhancing reliability.<br>
+        <strong>3) Novel Benchmark and Performance</strong>: We introduce a new MM-EQA benchmark featuring diverse, photo-realistic household scenarios based on the Habitat-Matterport 3D (HM3D) dataset. Experimental results demonstrate that CommCP significantly improves task success rates and exploration efficiency compared to baselines, particularly in larger environments.<br>
+    </div>
+    <br>
+</div>
+<br>
+
+<div class="row justify-content-md-center">
+    <div class="col-md-12 col-lg-10">
+        <br>
+        <h4>
+            Evaluation of CommCP and baselines on MM-EQA tasks
+        </h4>
+        <p class="text-justify">
+            <br>
+        <p style="text-align:center;">
+            <image src="img/tables_commcp.png" width="100%">
+        </p>
+        <strong>Quantitative Analysis</strong>: We validated CommCP against several baselines, including multi-agent frontier-based exploration (MMFBE) and independent exploration (MMEuC). The results show that CommCP achieves a higher success rate (0.68 vs 0.65 for MMFBE) with significantly lower normalized time cost (0.4 vs 0.8), effectively doubling efficiency. Ablation studies confirm that both the communication module and conformal prediction calibration are essential for this performance boost. <br>
+    </div>
+    <br>
+</div>
+<br>
+<div class="row justify-content-md-center">
+    <div class="col-md-12 col-lg-10">
+        <h3>
+            Citation 
+        </h3>
+        <div class="form-group col-md-12">
+        <textarea id="bibtex" class="form-control" rows="6" readonly>
+        @inproceedings{zhang2026commcp,
+            title={CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction},
+            author={Zhang, Xiaopan and Wang, Zejin and Li, Zhixu and Yao, Jianpeng and Li, Jiachen},
+            booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)},
+            year={2026},
+            organization={IEEE}
+        }
+        </textarea>
+        </div>
+    </div>
+</div>
+        
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
